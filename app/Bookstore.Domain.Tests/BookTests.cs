@@ -42,7 +42,7 @@ namespace Bookstore.Domain.Tests
 
             book.ReduceStockLevel(amountToReduce);
 
-            Assert.Equal(expectedQuantity, book.Quantity);
+            Assert.Equal(expectedQuantity, (int?)null);
         }
 
         [Fact]

@@ -31,6 +31,9 @@ namespace Bookstore.Web.Startup
             builder.Services.AddAWSService<IAmazonRekognition>();
 
             var connString = GetDatabaseConnectionString(builder.Configuration);
+            if (connString.StartsWith("Data Source="))
+                builder.Services.AddDbContext<ApplicationDbContext>(option => option.UseSqlite(connString));
+            else
             builder.Services.AddDbContext<ApplicationDbContext>(option => option.UseSqlServer(connString));
             builder.Services.AddSession();
 
